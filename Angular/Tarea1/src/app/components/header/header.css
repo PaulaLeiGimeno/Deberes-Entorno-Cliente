@@ -1,0 +1,12 @@
+.site-header {
+  background-color: #7d92a8;
+  padding: 12px 24px;
+  text-align: right;
+}
+
+.site-header h1 {
+  font-size: 24px;
+  font-weight: 400;
+  color: #2b2b2b;
+  letter-spacing: 0.2px;
+}

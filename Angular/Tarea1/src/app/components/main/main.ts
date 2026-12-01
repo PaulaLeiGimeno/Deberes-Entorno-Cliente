@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
-import { Article } from './article/article';
 import { Menu } from './menu/menu';
+import { Article } from './article/article';
 
 @Component({
   selector: 'app-main',
-  imports: [Article, Menu],
+  imports: [Menu, Article],
   templateUrl: './main.html',
   styleUrl: './main.css',
 })
-export class Main { }
+export class Main {}

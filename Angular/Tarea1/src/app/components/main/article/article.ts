@@ -7,23 +7,21 @@ import { Component } from '@angular/core';
   styleUrl: './article.css',
 })
 export class Article {
-  public image1: string = 'https://www.visitvalencia.com/sites/default/files/media/media-images/images/CIUDAD_ARTES_CIENCIAS_VALENCIA%20_3__1024_0.jpg'
-  public image2: string = 'https://st3.idealista.com/news/archivos/styles/amp_1200x675_16_9/public/2024-08/images/valencia-1049389_1280_1.jpg?VersionId=eJYajNumRq_YA1kM5lE3zeQi1JB.ICMZ&itok=BD_JhLvj'
 
-
-  public onMouseOverImage(event: MouseEvent): void {
-    (<HTMLElement>event.currentTarget).style.backgroundImage = `url('${this.image1}')`
+  public onMouseOverImg($event: MouseEvent): void {
+    let image: HTMLImageElement = <HTMLImageElement>$event.target
+    image.src = "https://th.bing.com/th/id/R.47e501801b2f2dfdfc0e4d5203a490ac?rik=gy0QgfTSZ3XkIA&pid=ImgRaw&r=0"
   }
-
-  public onMouseOutImage(event: MouseEvent): void {
-    (<HTMLElement>event.currentTarget).style.backgroundImage = `url('${this.image2}')`
+  public onMouseOutImg($event: MouseEvent): void {
+    let image: HTMLImageElement = <HTMLImageElement>$event.target
+    image.src = "https://www.arquitecturaydiseno.es/medio/2023/01/30/santiago-calatrava-ciudad-de-las-artes-y-las-ciencias-de-valencia_a2c24273_1280x794.jpeg"
   }
-
-  public onMouseOverText(event: MouseEvent): void {
-    (<HTMLElement>event.currentTarget).style.color = 'red'
+  public onMouseOverText($event: MouseEvent): void {
+    let text: HTMLElement = <HTMLElement>$event.target
+    text.style.color = 'red'
   }
-  public onMouseOutText(event: MouseEvent): void {
-    (<HTMLElement>event.currentTarget).style.color = 'black'
+    public onMouseOutText($event: MouseEvent): void {
+    let text: HTMLElement = <HTMLElement>$event.target
+    text.style.color = 'black'
   }
-
 }

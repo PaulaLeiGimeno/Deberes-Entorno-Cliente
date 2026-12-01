@@ -7,10 +7,11 @@ import { Component } from '@angular/core';
   styleUrl: './menu.css',
 })
 export class Menu {
-  public isDisplaying: boolean = false
+  public isShowing: boolean = false
 
-  public onClick(event: MouseEvent): void {
-    this.isDisplaying = !this.isDisplaying;
+  public onClick($event: MouseEvent): void {
+    this.isShowing = !this.isShowing
+
 
   }
 }
