@@ -1,0 +1,27 @@
+<!-- Header -->
+<!-- Fotos para header
+    https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKFDr2aQ6pUn1Qjx83adV97RdlWEH8nhM76g&s
+    https://phantom-marca.unidadeditorial.es/f26736e71a6bfb79e3a2b0c631a1bf4e/resize/828/f/jpg/assets/multimedia/imagenes/2023/05/30/16854588843943.jpg    -->
+<header>
+    <nav class="header">
+        <ul>
+            <li (click)="onClickFrutas()"><a href="#">Frutas</a></li>
+            <li (click)="onClickVerduras()"> <a href="#">Verduras</a></li>
+        </ul>
+    </nav>
+
+    @if(isFrutas){
+    <div class="banner"
+        [ngStyle]="{'background-image': 'url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKFDr2aQ6pUn1Qjx83adV97RdlWEH8nhM76g&s)'}">
+        <h2>Tu frutería de confianza</h2>
+        <h1>FRUTAS</h1>
+    </div>
+    }@else{
+    <div class="banner"
+        [ngStyle]="{'background-image': 'url(https://phantom-marca.unidadeditorial.es/f26736e71a6bfb79e3a2b0c631a1bf4e/resize/828/f/jpg/assets/multimedia/imagenes/2023/05/30/16854588843943.jpg)'}">
+        <h2>Tu verdulería de confianza</h2>
+        <h1>VERDURAS</h1>
+    </div>
+    }
+
+</header>
