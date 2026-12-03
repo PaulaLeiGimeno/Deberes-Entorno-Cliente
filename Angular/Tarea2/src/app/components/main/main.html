@@ -1,0 +1,53 @@
+<!-- Main -->
+<!-- Fotos para cards
+            https://opcions.org/wp-content/uploads/elementor/thumbs/rodrigo-dos-reis-DkTuGvgPotA-unsplash-qbrgm58kns2gzbldv8ugsemj1uy625yunh8ol5b3ls.jpg
+            https://i.blogs.es/df8116/kiwis1/840_560.jpg
+            https://www.bmsupermercados.es/fotografias/noticias/bm-manzanas.jpg
+            https://farmaciaribera.es/blog/wp-content/uploads/2020/01/Beneficios-de-comer-peras-1024x680.jpg
+
+            https://www.lavanguardia.com/files/og_thumbnail/uploads/2021/03/05/60421be64918d.jpeg
+            https://e00-elmundo.uecdn.es/assets/multimedia/imagenes/2024/03/07/17098165627875.jpg
+            https://estaticos-cdn.prensaiberica.es/clip/7d08691e-b082-4540-ad4f-51dc14f8d23b_16-9-aspect-ratio_default_0.jpg
+            https://imagenes.20minutos.es/files/image_1920_1080/uploads/imagenes/2023/10/02/morada-blanca-charlota-para-que-se-utiliza-cada-tipo-de-cebolla.jpeg
+                -->
+<main class="content">
+    <section>
+        <div class="grid">
+            @for(fruta of frutas; track fruta;let i=$index){
+            <div class="card" [ngStyle]="{'background-image':fruta[1]}" (click)="onClickModal(i,true)">
+                <div class=" photo">
+                    <div class="title">{{fruta[0]}}</div>
+                </div>
+            </div>
+            }
+        </div>
+
+        <div class="grid">
+            @for(verdura of verduras; track verdura; let i=$index){
+            <div class="card" [ngStyle]="{'background-image': verdura[1]}" (click)="onClickModal(i,false)">
+                <div class="photo">
+                    <div class="title">{{verdura[0]}}</div>
+                </div>
+            </div>
+            }
+        </div>
+    </section>
+
+</main>
+
+
+@if (showingModal) {
+<div class="modal show-modal">
+    @if (isFruit) {
+    <div class="modal-content" [ngStyle]="{'background-image': frutas[arrayIndex][1]}">
+        <span (click)="closeModal()" class="close-button">x</span>
+        <h1>{{ frutas[arrayIndex][0] }}</h1>
+    </div>
+    } @else {
+    <div class="modal-content" [ngStyle]="{'background-image': verduras[arrayIndex][1]}">
+        <span (click)="closeModal()" class="close-button">x</span>
+        <h1>{{ verduras[arrayIndex][0] }}</h1>
+    </div>
+    }
+</div>
+}
