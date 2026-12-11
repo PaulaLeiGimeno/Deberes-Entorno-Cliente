@@ -1,0 +1,40 @@
+<!--  Ejercicio1 -->
+<div class="header">
+  <h1>Ejercicio 1</h1>
+</div>
+<div class="content">
+  <section>
+    @if (isBigImgShowing) {
+      <div class="elementor-grid-1">
+        <div class="container elementor-grid">
+          <div class="photo-container">
+            <div class="photo" (click)="onBigImgClick()"
+                 [ngStyle]="{'background-image': bigImgUrl}">
+            </div>
+          </div>
+        </div>
+      </div>
+    } @else {
+      <div class="elementor-grid-3">
+        <div class="container elementor-grid">
+          @for (produce of produceLinks[0]; track produce) {
+            <div class="photo-container">
+              <div class="photo" (click)="onImgClick($event)"
+                   [ngStyle]="{'background-image': 'url(' + produce + ')'}">
+              </div>
+            </div>
+          }
+        </div>
+        <div class="container elementor-grid">
+          @for (produce of produceLinks[1]; track produce) {
+            <div class="photo-container">
+              <div class="photo" (click)="onImgClick($event)"
+                   [ngStyle]="{'background-image':'url('+produce+')'}">
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </section>
+</div>
