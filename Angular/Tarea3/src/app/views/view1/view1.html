@@ -4,12 +4,12 @@
 </div>
 <div class="content">
   <section>
-    @if (isBigImgShowing) {
+    @if (isBigImgShowing()) {
       <div class="elementor-grid-1">
         <div class="container elementor-grid">
           <div class="photo-container">
             <div class="photo" (click)="onBigImgClick()"
-                 [ngStyle]="{'background-image': bigImgUrl}">
+                 [ngStyle]="{'background-image': bigImgUrl()}">
             </div>
           </div>
         </div>

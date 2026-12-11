@@ -1,5 +1,5 @@
 import { NgClass, NgStyle } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 
 @Component({
   selector: 'app-view1',
@@ -20,15 +20,15 @@ export class View1 {
       'https://imagenes.20minutos.es/files/image_1920_1080/uploads/imagenes/2023/10/02/morada-blanca-charlota-para-que-se-utiliza-cada-tipo-de-cebolla.jpeg',
     ],
   ];
+  public isBigImgShowing = signal<boolean>(false);
+  public bigImgUrl = signal<string>('');
 
-  public isBigImgShowing: boolean = false;
-  public bigImgUrl: string = '';
   public onImgClick($event: MouseEvent): void {
-    this.isBigImgShowing = true;
+    this.isBigImgShowing.set(true);
     let imgClicked: HTMLElement = <HTMLElement>$event.target;
-    this.bigImgUrl = imgClicked.style.backgroundImage;
+    this.bigImgUrl.set(imgClicked.style.backgroundImage);
   }
   public onBigImgClick(): void {
-    this.isBigImgShowing = false;
+    this.isBigImgShowing.set(false);
   }
 }

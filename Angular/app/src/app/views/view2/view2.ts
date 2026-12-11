@@ -1,5 +1,5 @@
 import { NgClass, NgStyle } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 
 @Component({
   selector: 'app-view2',
@@ -8,24 +8,20 @@ import { Component } from '@angular/core';
   styleUrl: './view2.css',
 })
 export class View2 {
-  public shown: number = 0;
+  public shown = signal<number>(0);
   public increasing = true;
-  public onClick($event: MouseEvent): void {
-    let lorem: HTMLElement = <HTMLElement>$event.target;
-    if (this.shown == 5) {
-      this.increasing = false
+  public onClick(): void {
+    if (this.shown() == 5) {
+      this.increasing = false;
     }
-    if (this.shown == 0) {
-      this.increasing = true
-    }
-
-    if(this.increasing==true){
-      this.shown++;
-    }else{
-      this.shown--;
+    if (this.shown() == 0) {
+      this.increasing = true;
     }
 
-
-
+    if (this.increasing) {
+      this.shown.set(this.shown() + 1);
+    } else {
+      this.shown.set(this.shown() - 1);
+    }
   }
 }

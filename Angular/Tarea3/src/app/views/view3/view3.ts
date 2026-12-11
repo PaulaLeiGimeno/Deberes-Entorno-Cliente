@@ -1,17 +1,16 @@
-import { NgClass, NgStyle } from '@angular/common';
-import { Component } from '@angular/core';
+import { NgStyle } from '@angular/common';
+import { Component, signal } from '@angular/core';
 
 @Component({
   selector: 'app-view3',
-  imports: [NgClass, NgStyle],
+  imports: [NgStyle],
   templateUrl: './view3.html',
   styleUrl: './view3.css',
 })
 export class View3 {
-  public titlesOnly: boolean = true;
-  public productsOnly: boolean = false;
-
-  public isTheProductFruits: boolean = false;
+  public titlesOnly = signal<boolean>(true);
+  public bigImgSrc = signal<string>('');
+  public isTheProductFruits = signal<boolean>(false);
 
   public produceLinks: string[][] = [
     [
@@ -25,22 +24,18 @@ export class View3 {
       'https://imagenes.20minutos.es/files/image_1920_1080/uploads/imagenes/2023/10/02/morada-blanca-charlota-para-que-se-utiliza-cada-tipo-de-cebolla.jpeg',
     ],
   ];
-  public bigImgSrc: string = '';
 
   public onFruitTitleClick(): void {
-    this.titlesOnly = !this.titlesOnly;
-    this.isTheProductFruits = true;
-    this.bigImgSrc = 'https://www.quimicaysociedad.org/wp-content/uploads/2015/06/platano.jpg';
+    this.titlesOnly.set(!this.titlesOnly());
+    this.isTheProductFruits.set(true);
   }
   public onVeggiesTitleClick(): void {
-    this.titlesOnly = !this.titlesOnly;
-    this.isTheProductFruits = false;
-    this.bigImgSrc =
-      'https://www.lavanguardia.com/files/og_thumbnail/uploads/2021/03/05/60421be64918d.jpeg';
+    this.titlesOnly.set(!this.titlesOnly());
+    this.isTheProductFruits.set(false);
   }
 
   public onImgClick($event: MouseEvent): void {
     let imgClicked: HTMLImageElement = <HTMLImageElement>$event.target;
-    this.bigImgSrc = imgClicked.src;
+    this.bigImgSrc.set(imgClicked.src);
   }
 }
