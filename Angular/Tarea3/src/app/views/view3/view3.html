@@ -1,0 +1,35 @@
+<!--  Ejercicio3 -->
+<div class="header">
+  <h1>Ejercicio 3</h1>
+</div>
+<div class="container-two">
+  <div id="tablebot">
+    <div [ngStyle]="titlesOnly ?  {display : 'block'}:{display : 'none'} ">
+      <h1 (click)="onFruitTitleClick()"
+          style="background-image: url(https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Bananas.jpg/1280px-Bananas.jpg?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=thumbnail); height: 300px; width: 48%; display: inline-block; color: white;">
+        Frutas</h1>
+      <h1 (click)="onVeggiesTitleClick()"
+          style="background-image: url(https://www.lavanguardia.com/files/og_thumbnail/uploads/2021/03/05/60421be64918d.jpeg); height: 300px; width: 48%; display: inline-block; color: white;">
+        Verduras</h1>
+    </div>
+
+    <div [ngStyle]="(titlesOnly || !isTheProductFruits) ? {display:'none'}: {display:'block'}">
+      @for (produce of produceLinks[0]; track produce) {
+        <img src={{produce}} style="width: 33%;" (click)="onImgClick($event)">
+
+      }
+      <img src={{bigImgSrc}} style="width: 100%;"
+           (click)="onFruitTitleClick()">
+    </div>
+    <div [ngStyle]="(titlesOnly || isTheProductFruits) ? {display:'none'}: {display:'block'}">
+      @for (produce of produceLinks[1]; track produce) {
+        <img src={{produce}} style="width: 33%;" (click)="onImgClick($event)">
+      }
+      <img
+        src={{bigImgSrc}}
+        style="width: 100%;" (click)="onVeggiesTitleClick()">
+    </div>
+
+  </div>
+
+</div>
