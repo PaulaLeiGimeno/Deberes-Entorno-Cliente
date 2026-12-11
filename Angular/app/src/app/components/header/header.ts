@@ -1,18 +1,13 @@
-import { NgStyle } from '@angular/common';
+import { NgClass } from '@angular/common';
 import { Component } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
   selector: 'app-header',
-  imports: [NgStyle],
+  imports: [NgClass, RouterLink, RouterLinkActive  ],
   templateUrl: './header.html',
   styleUrl: './header.css',
 })
 export class Header {
-  public isFrutas: boolean = true;
-  public onClickFrutas(): void {
-    this.isFrutas = true
-  }
-  public onClickVerduras(): void {
-    this.isFrutas = false
-  }
+  
 }
