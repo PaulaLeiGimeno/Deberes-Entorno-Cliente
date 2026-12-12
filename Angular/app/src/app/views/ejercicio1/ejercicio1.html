@@ -16,29 +16,29 @@
 </div>
 
 <div class="series">
-    <h1 class="cat">Los Soprano</h1>
+    <h1 class="cat">{{nameAndImgDisplaying()[0]}}</h1>
     <div class="one">
         <div class="img">
-            <img src="https://www.econlib.org/wp-content/uploads/2019/04/sopranos-1024x576.jpg" width="250px">
+            <img src={{nameAndImgDisplaying()[1]}} width="250px">
         </div>
 
         <div class="description">
             <ul>
                 <li>
-                    <h2>Tony Soprano</h2>
+                    <h2>{{actorDisplaying()[0]}}</h2>
                 </li>
                 <li>
-                    <h3>James Gandolfini</h3>
+                    <h3>{{actorDisplaying()[1]}}</h3>
                 </li>
             </ul>
         </div>
         <div class="book">
-            <a>Anterior</a>
-            <a>Siguiente</a>
+            <a (click)="onClickPrevActor()">Anterior</a>
+            <a (click)="onClickNextActor()">Siguiente</a>
         </div>
     </div>
     <div class="book">
-        <a>Anterior</a>
-        <a>Siguiente</a>
+        <a (click)="onClickPrevSerieOrMovie()">Anterior</a>
+        <a (click)="onClickNextSerieOrMovie()">Siguiente</a>
     </div>
 </div>
