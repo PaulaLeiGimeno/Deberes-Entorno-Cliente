@@ -25,7 +25,7 @@
 
 <div class="series">
     <h1 class="cat">{{nameAndImgDisplaying()[0]}}</h1>
-    <div class="one">
+   <div class="one" [ngStyle]="{'background-color': colorDisplayed()[nameAndImgCounter]}">
         <div class="img">
             <img src={{nameAndImgDisplaying()[1]}} width="250px">
         </div>

@@ -1,8 +1,10 @@
+import { NgStyle } from '@angular/common';
 import { Component, signal } from '@angular/core';
+
 
 @Component({
   selector: 'app-ejercicio1',
-  imports: [],
+  imports: [NgStyle],
   templateUrl: './ejercicio1.html',
   styleUrl: './ejercicio1.css',
 })
@@ -76,8 +78,8 @@ export class Ejercicio1 {
   public arrayToUse = this.series
 
   public nameAndImgDisplaying = signal<string[]>([this.arrayToUse[0].title, this.arrayToUse[0].image]);
-  public actorDisplaying = signal<string[]>([this.arrayToUse[0].characters[0].name, this.arrayToUse[0].characters[0].actor
-  ]);
+  public actorDisplaying = signal<string[]>([this.arrayToUse[0].characters[0].name, this.arrayToUse[0].characters[0].actor]);
+  public colorDisplayed = signal<string[]>(['darkgrey','darkred','orange'])
   public nameAndImgCounter: number = 0;
   public actorsCounter: number = 0
 
