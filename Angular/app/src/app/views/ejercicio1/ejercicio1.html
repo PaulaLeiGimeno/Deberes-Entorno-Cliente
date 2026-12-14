@@ -7,12 +7,20 @@
 
         <table id="tablebot">
             <tr>
-                <td class="nutrition"><span class="category">Series</span></td>
-                <td class="nutrition"><span class="category">Películas</span></td>
+                <td class="nutrition">
+                    <span class="category" (click)="changeCategory('series')">
+                        Series
+                    </span>
+                </td>
+
+                <td class="nutrition">
+                    <span class="category" (click)="changeCategory('movies')">
+                        Películas
+                    </span>
+                </td>
             </tr>
         </table>
     </div>
-
 </div>
 
 <div class="series">

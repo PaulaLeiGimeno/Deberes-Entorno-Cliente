@@ -72,32 +72,59 @@ export class Ejercicio1 {
     ];
 
 
-  public isSeriesShowing: boolean = true;
+  public currentCategory: string = 'series';
+  public arrayToUse = this.series
 
-  public nameAndImgDisplaying = signal<string[]>(['Los soprano', 'https://www.econlib.org/wp-content/uploads/2019/04/sopranos-1024x576.jpg']);
-  public actorDisplaying = signal<string[]>(['Tony Soprano', 'James Gandolfini']);
-
+  public nameAndImgDisplaying = signal<string[]>([this.arrayToUse[0].title, this.arrayToUse[0].image]);
+  public actorDisplaying = signal<string[]>([this.arrayToUse[0].characters[0].name, this.arrayToUse[0].characters[0].actor
+  ]);
   public nameAndImgCounter: number = 0;
   public actorsCounter: number = 0
 
+  public updateDisplay(): void {
+    this.nameAndImgDisplaying.set([
+      this.arrayToUse[this.nameAndImgCounter].title,
+      this.arrayToUse[this.nameAndImgCounter].image
+    ]);
+
+    this.actorDisplaying.set([
+      this.arrayToUse[this.nameAndImgCounter].characters[this.actorsCounter].name,
+      this.arrayToUse[this.nameAndImgCounter].characters[this.actorsCounter].actor
+    ]);
+  }
+
+  public changeCategory(category: string) {
+    this.currentCategory = category;
+
+    if (category == 'movies') {
+      this.arrayToUse = this.movies
+    } else {
+      this.arrayToUse = this.series
+    }
+
+    this.nameAndImgCounter = 0;
+    this.actorsCounter = 0;
+    this.updateDisplay();
+  }
+
+
+
   public onClickNextSerieOrMovie(): void {
-    if (this.nameAndImgCounter == this.series.length - 1) {
+    if (this.nameAndImgCounter == this.arrayToUse.length - 1) {
       this.nameAndImgCounter = 0;
     } else {
       this.nameAndImgCounter++;
     }
-    this.nameAndImgDisplaying.set([this.series[this.nameAndImgCounter].title, this.series[this.nameAndImgCounter].image])
-    this.actorDisplaying.set([this.series[this.nameAndImgCounter].characters[0].name, this.series[this.nameAndImgCounter].characters[0].actor])
+    this.updateDisplay()
   }
 
   public onClickPrevSerieOrMovie(): void {
     if (this.nameAndImgCounter == 0) {
-      this.nameAndImgCounter = this.series.length - 1;
+      this.nameAndImgCounter = this.arrayToUse.length - 1;
     } else {
       this.nameAndImgCounter--;
     }
-    this.nameAndImgDisplaying.set([this.series[this.nameAndImgCounter].title, this.series[this.nameAndImgCounter].image])
-    this.actorDisplaying.set([this.series[this.nameAndImgCounter].characters[0].name, this.series[this.nameAndImgCounter].characters[0].actor])
+    this.updateDisplay()
   }
 
 
@@ -105,23 +132,22 @@ export class Ejercicio1 {
 
 
   public onClickNextActor(): void {
-    if (this.actorsCounter == this.series[this.nameAndImgCounter].characters.length - 1) {
+    if (this.actorsCounter == this.arrayToUse[this.nameAndImgCounter].characters.length - 1) {
       this.actorsCounter = 0;
     } else {
       this.actorsCounter++;
     }
 
-    this.actorDisplaying.set([this.series[this.nameAndImgCounter].characters[this.actorsCounter].name, this.series[this.nameAndImgCounter].characters[this.actorsCounter].actor])
+    this.updateDisplay()
   }
 
   public onClickPrevActor(): void {
     if (this.actorsCounter == 0) {
-      this.actorsCounter = this.series[this.nameAndImgCounter].characters.length - 1;
+      this.actorsCounter = this.arrayToUse[this.nameAndImgCounter].characters.length - 1;
     } else {
       this.actorsCounter--;
     }
-
-    this.actorDisplaying.set([this.series[this.nameAndImgCounter].characters[this.actorsCounter].name, this.series[this.nameAndImgCounter].characters[this.actorsCounter].actor])
+    this.updateDisplay()
   }
 
 
