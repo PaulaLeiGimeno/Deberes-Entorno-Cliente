@@ -131,8 +131,6 @@ export class Ejercicio1 {
 
 
 
-
-
   public onClickNextActor(): void {
     if (this.actorsCounter == this.arrayToUse[this.nameAndImgCounter].characters.length - 1) {
       this.actorsCounter = 0;
