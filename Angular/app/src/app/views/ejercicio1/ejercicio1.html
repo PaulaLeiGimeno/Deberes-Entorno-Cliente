@@ -1,0 +1,76 @@
+<div class="header">
+  <h1 (click)="onClickTitle()">{{ categoryInUse().category.toUpperCase() }}</h1>
+</div>
+<div class="body">
+  <div class="container">
+
+    <table id="tablebot">
+      <tbody>
+      <tr>
+        <td class="nutrition"><span class="category" (click)="onClickChangeCategory(-1)">Anterior</span></td>
+        <td class="nutrition"><span class="category" (click)="onClickChangeCategory(1)">Siguiente</span></td>
+      </tr>
+        @if (showingStage == 1) {
+          <tr>
+            <td>
+              @if (categoryInUse().subcategory.length == 0) {
+                <h2
+                  [ngStyle]="{'background-image': `url(/ejercicio1/${categoryInUse().category}/1.jpg)`,
+              'height': '300px',
+              'width': '33%',
+              'display':
+              'inline-block',
+              'color': 'white'}"
+                  (click)="onClickChangeSubcategory($event)">
+                  {{ categoryInUse().category }}
+                </h2>
+              } @else {
+                @for (subcategory of categoryInUse().subcategory; track subcategory) {
+                  <h2
+                    [ngStyle]="{'background-image': `url(/ejercicio1/${categoryInUse().category}/${subcategory}/1.jpg)`,
+              'height': '300px',
+              'width': '33%',
+              'display':
+              'inline-block',
+              'color': 'white'}" (click)="onClickChangeSubcategory($event)">{{ subcategory }}</h2>
+                }
+
+              }
+            </td>
+          </tr>
+        }
+        @if (showingStage == 2) {
+          <tr>
+            <td>
+
+              @for (item of [1, 2, 3, 4, 5]; track item) {
+                @if (categoryInUse().subcategory.length == 0) {
+                  <img src="/ejercicio1/{{categoryInUse().category}}/{{item}}.jpg"
+                       style="width: 20%;"
+                       (click)="onClickChangeBigImg($event)"
+                  />
+                } @else {
+                  <img src="/ejercicio1/{{categoryInUse().category}}/{{subcategoryInUse()}}/{{item}}.jpg"
+                       style="width: 20%;"
+                       (click)="onClickChangeBigImg($event)"
+                  />
+                }
+
+              }
+            </td>
+          </tr>
+        }
+        @if (showingStage == 3) {
+
+          <tr>
+            <td>
+              <img src={{bigImage()}} style="width: 100%;" (click)="onClickTitle()"/>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+</div>
+

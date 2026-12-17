@@ -1,0 +1,26 @@
+<div class="container">
+  @if (state == 1) {
+    <div class="photo">
+      <div class="images-container">
+        @for (fruit of fruits; track fruit) {
+          <img src='../../../ejercicio2/{{fruit}}/1.jpg' (click)="onClickSmallImg(fruit)"/>
+        }
+      </div>
+    </div>
+  }
+  @if (state == 2) {
+    <div class="photo">
+      <div class="big-image">
+        <img src={{bigImgSrc1()}} (click)="onClickBigImg(3)"/>
+      </div>
+    </div>
+  }
+  @if (state == 3) {
+    <div class="photo">
+      <div class="big-image">
+        <img src={{bigImgSrc2()}} (click)="onClickBigImg(1)"/>
+      </div>
+    </div>
+  }
+
+</div>
